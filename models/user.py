@@ -31,6 +31,10 @@ class User(Base):
     available_funds = Column(Integer, nullable=True)
     cash_available = Column(Numeric(18,2), nullable=True)
     cash_blocked = Column(Numeric(18,2), nullable=False, default=0)
+    # Angel One specific fields
+    client_code = Column(String, nullable=True)  # Angel One client code
+    pin = Column(String, nullable=True)  # Angel One PIN
+    totp_token = Column(String, nullable=True)  # Angel One TOTP token
     orders = relationship("Order", back_populates="user")
     # Trades where this user is the client (user_id)
     trades = relationship(
